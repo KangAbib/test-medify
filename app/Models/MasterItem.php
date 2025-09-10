@@ -10,4 +10,18 @@ class MasterItem extends Model
 {
     use HasFactory;
     use SoftDeletes;
+
+    protected $fillable = [
+        'kode',
+        'nama',
+        'jenis',
+        'harga_beli',
+        'laba',
+        'supplier',
+        'foto',
+    ];
+    public function kategoriItems()
+    {
+        return $this->belongsToMany(KategoriItem::class, 'kategori_item_master_item', 'master_item_id', 'kategori_item_id');
+    }
 }
